@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memes Spin</title>
+<meta name="description" content="أضف صورك، أدر العجلة، واعرف من الفائز. يمكنك حفظ فيديو ومشاركة عجلتك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mouadkennedy2001.github.io/spin/">
+<meta property="og:title" content="Memes Spin | عجلة الميمز">
+<meta property="og:description" content="أضف صورك، أدر العجلة، واعرف من الفائز. يمكنك حفظ فيديو ومشاركة عجلتك.">
+<meta property="og:image" content="https://mouadkennedy2001.github.io/spin/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#222226;--header:#303030;--card:#2e2e32;--field:#414145;--hover:#4c4c51;--line:#ffffff14;--text:#fff;--muted:#b5b5ba;--accent:#3584e4;--accent-h:#478ee8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Cantarell,"Adwaita Sans",Ubuntu,"Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;color:var(--text);background:var(--field);border:0;border-radius:9px;padding:8px 16px;font-weight:700}button:hover{background:var(--hover)}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent)}button.primary:hover{background:var(--accent-h)}
+:focus-visible{outline:2px solid #78aeed;outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;min-height:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 12px;background:var(--header);box-shadow:0 1px 0 #0006}
+.brand{text-align:center;font-weight:800}.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.topright{justify-self:end;display:flex;align-items:center;gap:8px}#reset{justify-self:start}
+.wc{display:flex;gap:8px;margin-left:8px}.wc i{width:24px;height:24px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-style:normal;font-size:13px}
+main{max-width:1320px;margin:auto;padding:24px 16px;display:grid;grid-template-columns:300px minmax(300px,1fr) 300px;gap:24px;align-items:start}
+.head{font-weight:800;margin:0 2px 10px;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:12px;font-weight:400;color:var(--muted)}
+.group,.right .body>div{background:var(--card);border-radius:12px;padding:14px;margin-bottom:18px}
+.label{font-weight:800;margin:0 0 10px}.hint,.drop small{font-size:12px;color:var(--muted)}.drop small{display:block;font-weight:400}
+.drop{display:block;text-align:center;background:var(--field);border-radius:9px;padding:14px;cursor:pointer;font-weight:700}.drop:hover{background:var(--hover)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.thumb{position:relative;aspect-ratio:1}.thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}.thumb span{position:absolute;left:3px;bottom:3px;background:#000b;border-radius:6px;padding:0 5px;font-size:11px}.thumb button{position:absolute;top:2px;right:2px;width:22px;height:22px;padding:0;border-radius:50%;background:#000b}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}
+.field input,.field select{width:100%;background:var(--field);color:var(--text);border:0;border-radius:9px;padding:8px 10px}.field input[type=color]{height:38px;padding:4px}.field input[type=range]{background:none;padding:0;accent-color:var(--accent)}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.toggle input{appearance:none;width:44px;height:24px;border-radius:99px;background:var(--hover);position:relative;cursor:pointer;margin:0}.toggle input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .15s}.toggle input:checked{background:var(--accent)}.toggle input:checked::after{left:22px}
+.center{display:flex;flex-direction:column;align-items:center;min-width:0}.center .head{align-self:stretch}
+.reel{height:min(70vh,720px);aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden}.reel canvas{width:100%;height:100%;display:block;object-fit:contain}
+.controls{display:flex;gap:10px;margin-top:16px}.controls button{border-radius:99px;padding:10px 24px}
+.winner{display:none;gap:10px;align-items:center}.winnerThumb{width:54px;height:54px;border-radius:9px;object-fit:cover}
+.status{margin-top:10px;font-size:13px}.progress{display:none;height:8px;border-radius:9px;background:var(--field);margin-top:8px;overflow:hidden}#bar{height:100%;width:0;background:var(--accent)}
+@media(max-width:1050px){main{grid-template-columns:300px 1fr}.right{grid-column:1/-1}}
+@media(max-width:700px){main{display:flex;flex-direction:column;align-items:stretch}.wc,.brand small,#exportTop{display:none}}
+</style>
+<style>
+body{background:#1d1d20}.panel{min-width:0}.group,.right .body>div{border:1px solid var(--line);border-radius:16px}
+button{transition:background .15s}.controls{flex-wrap:wrap;justify-content:center}#spin{font-size:18px;padding:12px 48px}
+.wide{width:100%;margin-top:8px}.in{width:100%;background:var(--field);color:#fff;border:0;border-radius:9px;padding:9px;margin-top:8px}
+#hist{margin:0;padding-inline-start:20px}.drag{outline:3px dashed var(--accent);outline-offset:-8px}
+@media(max-width:700px){main{padding:12px 10px;gap:12px}.center{order:-1}.reel{height:auto;width:min(100%,400px)}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}input,select,button{min-height:40px}.toggle input{min-height:0}}
+</style></head>
+<body>
+<header class="top">
+ <button id="reset">Reset</button>
+ <div class="brand">Memes Spin</div>
+ <span></span>
+</header>
+<main>
+ <section class="panel">
+  <div class="head">Memes <span class="pill" id="count">0 images</span></div>
+  <div class="body">
+   <div class="group">
+    <p class="label">Images</p>
+    <label class="drop" for="files">Choose images<small>JPG, PNG or WEBP</small></label>
+    <input id="files" type="file" accept="image/*" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
+   </div>
+   <div class="group">
+    <p class="label">Video text</p>
+    <div class="field"><label>Video title</label><input id="title" type="text" value="Who will win?"></div>
+    <div class="field"><label>Winner caption</label><input id="caption" type="text" value="The winner"></div>
+   </div>
+   <div class="group">
+    <p class="label">Music</p>
+    <label class="drop" for="music">Add music (optional)<small>MP3, WAV, OGG or M4A</small></label>
+    <input id="music" type="file" accept="audio/*" hidden>
+    <div class="hint" id="musicName" style="margin-top:8px">No music selected</div>
+   </div>
+  </div>
+ </section>
+ <section class="panel center">
+  <div class="head">Preview</div>
+  <div class="preview"><div class="reel"><canvas id="screen" width="720" height="1280"></canvas></div></div>
+  <div class="controls"><button class="primary" id="spin">Spin</button></div>
+ </section>
+ <aside class="panel right">
+  <div class="head">Settings</div>
+  <div class="body">
+   <div>
+    <p class="label">Wheel</p>
+    <div class="field"><label>Spin duration <span id="secsText">7s</span></label><input id="secs" type="range" min="3" max="30" value="7"></div>
+    <div class="field"><label>Turns</label><select id="turns"><option value="5">5 turns</option><option value="7" selected>7 turns</option><option value="9">9 turns</option><option value="12">12 turns</option><option value="20">20 turns</option></select></div>
+    <div class="field"><label>Background</label><input id="bg" type="color" value="#1d1d20"></div>
+    <div class="field"><label>Wheel border</label><input id="accent" type="color" value="#f6d32d"></div>
+    <label class="toggle">Show image labels <input id="labels" type="checkbox" checked></label>
+   </div>
+   <div>
+    <p class="label">Winner</p>
+    <div class="winner" id="winner"><img class="winnerThumb" id="winnerImg" alt="Winner"><div><div id="winnerName"></div></div></div>
+    <p class="hint" id="winnerHint">No winner yet</p>
+   </div>
+   <div>
+    <p class="label">Video</p>
+    <button class="primary" id="export" style="width:100%">Save video</button>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="progress" id="progress"><div id="bar"></div></div>
+    <p class="hint">Saves as MP4 or WebM. Keep this tab open while recording.</p>
+   </div>
+  </div>
+ </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d'),W=720,H=1280,CX=360,CY=610;let R=290;
+let memes=[],angle=0,spinning=false,winner=-1,raf=0,musicUrl=null,musicName='',audioCtx=null,lastTick=-1;
+const TAU=Math.PI*2;
+function addFiles(files){[...files].forEach(file=>{if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{memes.push({file,url,im,name:file.name.replace(/\.[^.]+$/,'')});renderThumbs();draw(angle)};im.src=url})}
+$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+function renderThumbs(){$('thumbs').innerHTML='';memes.forEach((m,i)=>{const el=document.createElement('div');el.className='thumb';const img=document.createElement('img');img.src=m.url;const badge=document.createElement('span');badge.textContent=i+1;const del=document.createElement('button');del.textContent='×';del.title='Remove image';del.onclick=()=>{if(spinning)return;URL.revokeObjectURL(m.url);memes.splice(i,1);if(winner===i)winner=-1;else if(winner>i)winner--;renderThumbs();draw(angle);$('winner').style.display='none';$('winnerHint').textContent='No winner yet';if(winner>=0)updateWinner(winner);draw(angle,{reveal:winner>=0,selected:winner})};el.append(img,badge,del);$('thumbs').append(el)});$('count').textContent=`${memes.length} image${memes.length===1?'':'s'}`}
+$('music').onchange=e=>{const f=e.target.files[0];if(!f)return;if(musicUrl)URL.revokeObjectURL(musicUrl);musicUrl=URL.createObjectURL(f);musicName=f.name;$('musicName').textContent=f.name};
+function coverImage(im,x,y,w,h){const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s,sx=(im.width-sw)/2,sy=(im.height-sh)/2;ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
+function drawWheel(a,alpha=1){
+ const n=memes.length;if(!n)return;
+ const slice=TAU/n;ctx.save();ctx.translate(CX,CY);ctx.rotate(a);ctx.globalAlpha=alpha;
+ for(let i=0;i<n;i++){
+  const start=-Math.PI/2+i*slice,end=start+slice;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,start,end);ctx.closePath();
+  ctx.fillStyle=pal(i,n);ctx.fill();ctx.save();ctx.clip();
+  // Each slice gets its own image, clipped to its sector.
+  const m=memes[i],pad=4;
+  ctx.rotate(start+slice/2+Math.PI/2);
+  const wide=slice>=Math.PI,w=wide?2*R:2*R*Math.sin(slice/2);
+  coverImage(m.im,-w/2,-R,w,wide?2*R:R);ctx.fillStyle=`rgba(0,0,0,${$('dim').value/100})`;ctx.fillRect(-R,-R,2*R,2*R);ctx.restore();
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(start)*R,Math.sin(start)*R);ctx.strokeStyle='#fff9';ctx.lineWidth=3;ctx.stroke();
+  if($('labels').checked&&n<=18){const mid=start+slice/2;ctx.save();ctx.rotate(mid);ctx.fillStyle='#fff';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=5;ctx.fillText(String(i+1),R*.70,6);ctx.restore()}
+ }
+ ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.strokeStyle=$('accent').value;ctx.lineWidth=13;ctx.stroke();
+ ctx.beginPath();ctx.arc(0,0,39,0,TAU);ctx.fillStyle='#303030';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();
+ ctx.restore();
+ // fixed pointer
+ ctx.save();ctx.translate(CX, CY-R-5);ctx.beginPath();ctx.moveTo(-28,-28);ctx.lineTo(28,-28);ctx.lineTo(0,20);ctx.closePath();ctx.fillStyle=$('pointer').value;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+}
+function draw(a,{reveal=false,selected=-1,flash=0}={}){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,W,H);
+ ctx.textAlign='center';
+ ctx.fillStyle='#fff';ctx.font='900 55px system-ui';fitText($('title').value,CX,180,640,55);
+ if(memes.length){drawWheel(a);}
+ else{ctx.fillStyle='#c8e4ff';ctx.font='600 25px system-ui';ctx.fillText('Add images to start',CX,CY)}
+ if(reveal&&selected>=0&&memes[selected]){
+  // Winner reveal: dim the wheel and make the selected meme the main focus.
+  ctx.fillStyle='#141416ee';ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+  ctx.fillStyle=$('accent').value;ctx.font='900 27px system-ui';
+  fitText($('caption').value,CX,290,650,28);
+  const im=memes[selected].im,bw=440,bh=440,bx=CX-bw/2,by=365;
+  ctx.save();ctx.shadowColor='#000b';ctx.shadowBlur=38;ctx.shadowOffsetY=14;
+  ctx.beginPath();ctx.roundRect(bx,by,bw,bh,30);ctx.clip();
+  ctx.fillStyle='#fff';ctx.fillRect(bx,by,bw,bh);coverImage(im,bx,by,bw,bh);ctx.restore();
+  ctx.strokeStyle=$('accent').value;ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,30);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='900 40px system-ui';
+  fitText(memes[selected].name,CX,900,650,40);
+ }
+ if(flash>0){ctx.fillStyle=`rgba(255,255,255,${flash})`;ctx.fillRect(0,0,W,H)}
+}
+function fitText(s,x,y,max){const t=s.trim();if(!t)return;let size=parseInt(ctx.font.match(/(\d+)px/)[1]);while(ctx.measureText(t).width>max&&size>14)ctx.font=ctx.font.replace(/\d+px/,(--size)+'px');ctx.fillText(t,x,y,max)}
+function currentIndex(a){if(!memes.length)return -1;const slice=TAU/memes.length;return Math.floor(normalize(-a)/slice)%memes.length}
+function normalize(v){return ((v%TAU)+TAU)%TAU}
+function soundTick(ctxAudio,volume=0.18){if(!ctxAudio)return;volume*=$('tickv').value/50;const o=ctxAudio.createOscillator(),g=ctxAudio.createGain();o.type='sine';o.frequency.setValueAtTime(950,ctxAudio.currentTime);o.frequency.exponentialRampToValueAtTime(420,ctxAudio.currentTime+.035);g.gain.setValueAtTime(volume,ctxAudio.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctxAudio.currentTime+.045);o.connect(g);g.connect(ctxAudio.destination);o.start();o.stop(ctxAudio.currentTime+.05)}
+function soundWin(ctxAudio,volume=.25){if(!ctxAudio)return;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ctxAudio.createOscillator(),g=ctxAudio.createGain();o.type='sine';o.frequency.value=f;const t=ctxAudio.currentTime+i*.12;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(g);g.connect(ctxAudio.destination);o.start(t);o.stop(t+.45)})}
+function updateWinner(i){winner=i;if(i<0)return;const m=memes[i];$('winnerImg').src=m.url;$('winnerName').textContent=m.name;$('winner').style.display='flex';$('winnerHint').textContent=`Selected image ${i+1} of ${memes.length}.`}
+function spinTarget(start,idx,n,turns){const slice=TAU/n;const targetAngle=-(idx+.5)*slice;return start+TAU*turns+normalize(targetAngle-start)}
+function animateSpin({exportMode=false,forcedIndex=null,onDone=()=>{}}={}){
+ if(memes.length<2){$('status').textContent='Add at least two images to spin the wheel.';return}
+ if(spinning)return;
+ spinning=true;$('spin').disabled=true;
+ const n=memes.length,idx=forcedIndex===null?Math.floor(Math.random()*n):forcedIndex;
+ const start=angle,target=spinTarget(start,idx,n,+$('turns').value),ms=+$('secs').value*1000,begin=performance.now(),slice=TAU/n;
+ let lastSector=currentIndex(start),localAudio=null;
+ if(!exportMode){try{localAudio=new (window.AudioContext||window.webkitAudioContext)();localAudio.resume()}catch{}}
+ function frame(now){
+  const p=Math.min(1,(now-begin)/ms),ease=1-Math.pow(1-p,4),a=start+(target-start)*ease;angle=a;
+  const sec=currentIndex(a);if(sec!==lastSector&&localAudio){soundTick(localAudio,Math.max(.025,.16*(1-p)));lastSector=sec}
+  draw(a,{flash:p>.97?(1-p)*4:0});
+  if(p<1)raf=requestAnimationFrame(frame);
+  else{angle=target;spinning=false;updateWinner(idx);draw(angle,{reveal:true,selected:idx});if(localAudio){soundWin(localAudio);setTimeout(()=>localAudio.close(),1100)}$('spin').disabled=false;onDone({index:idx,angle:target,duration:ms/1000})}
+ }
+ raf=requestAnimationFrame(frame);
+}
+$('spin').onclick=()=>animateSpin();
+$('secs').oninput=e=>$('secsText').textContent=e.target.value+'s';
+['title','caption','bg','accent','labels'].forEach(id=>$(id).addEventListener('input',()=>{if(!spinning)draw(angle,{reveal:winner>=0,selected:winner})}));
+$('reset').onclick=()=>{if(spinning)return;memes.forEach(m=>URL.revokeObjectURL(m.url));memes=[];angle=0;winner=-1;renderThumbs();$('winner').style.display='none';$('winnerHint').textContent='No winner yet';draw(0);$('status').textContent='Wheel reset.'};
+// Record a short test clip and play it back: isTypeSupported() alone can be wrong.
+async function pickFormat(){
+ const c=document.createElement('canvas');c.width=720;c.height=1280;const x=c.getContext('2d');
+ const ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+ const osc=ac.createOscillator(),g=ac.createGain(),dest=ac.createMediaStreamDestination();g.gain.value=.01;osc.connect(g);g.connect(dest);osc.start();
+ try{
+  for(const t of ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm']){
+   if(!MediaRecorder.isTypeSupported(t))continue;
+   const stream=c.captureStream(30);dest.stream.getAudioTracks().forEach(a=>stream.addTrack(a.clone()));
+   let n=0;const timer=setInterval(()=>{x.fillStyle=n++%2?'#000':'#fff';x.fillRect(0,0,720,1280)},33);
+   try{
+    const chunks=[],r=new MediaRecorder(stream,{mimeType:t});let failed=false;
+    r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};r.onerror=()=>failed=true;
+    const stopped=new Promise(done=>r.onstop=done);r.start(200);
+    await new Promise(done=>setTimeout(done,1000));if(r.state!=='inactive')r.stop();await stopped;
+    if(!failed&&chunks.length&&await canPlay(new Blob(chunks,{type:t.split(';')[0]})))return t;
+   }catch(e){console.warn(t,e)}
+   finally{clearInterval(timer);stream.getTracks().forEach(a=>a.stop())}
+  }
+  throw new Error('this browser could not record any video format');
+ }finally{await ac.close()}
+}
+function canPlay(blob){return new Promise(done=>{const v=document.createElement('video'),u=URL.createObjectURL(blob);const end=ok=>{clearTimeout(timer);URL.revokeObjectURL(u);done(ok)};const timer=setTimeout(()=>end(false),4000);v.muted=true;v.preload='auto';v.onloadeddata=()=>end(v.videoWidth>0);v.onerror=()=>end(false);v.src=u})}
+async function exportReel(){
+ if(memes.length<2){$('status').textContent='Add at least two meme images first.';return}
+ if(spinning)return;
+ const buttons=[$('export'),$('spin')];buttons.forEach(b=>b.disabled=true);
+ spinning=true;$('progress').style.display='block';$('bar').style.width='0%';
+ const status=s=>$('status').textContent=s;
+ let audioContext=null,musicAudio=null,stream=null;
+ try{
+  status('Checking video format…');const format=await pickFormat();
+  const n=memes.length,idx=Math.floor(Math.random()*n),startAngle=angle,target=spinTarget(startAngle,idx,n,+$('turns').value),seconds=+$('secs').value,hold=+$('hold').value,total=seconds+hold,fps=+$('fps').value;
+  const out=document.createElement('canvas');out.width=720;out.height=1280;const oc=out.getContext('2d');
+  stream=out.captureStream(fps);
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();
+  const dest=audioContext.createMediaStreamDestination();
+  const master=audioContext.createGain();master.gain.value=.8;master.connect(dest);
+  // Soft ticking sound, synchronized to wheel movement.
+  const tickAt=(t,vol)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(900,audioContext.currentTime+t);o.frequency.exponentialRampToValueAtTime(400,audioContext.currentTime+t+.035);g.gain.setValueAtTime(.001,audioContext.currentTime+t);g.gain.linearRampToValueAtTime(Math.max(.001,vol*$('tickv').value/50),audioContext.currentTime+t+.006);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+t+.05);o.connect(g);g.connect(master);o.start(audioContext.currentTime+t);o.stop(audioContext.currentTime+t+.055)};
+  if(musicUrl){musicAudio=new Audio(musicUrl);musicAudio.loop=true;const src=audioContext.createMediaElementSource(musicAudio);const mg=audioContext.createGain();mg.gain.value=$('musicv').value/100;src.connect(mg);mg.connect(master);await musicAudio.play().catch(()=>{})}
+  const winAt=seconds+.12;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain(),t=winAt+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,audioContext.currentTime+t);g.gain.exponentialRampToValueAtTime(.22,audioContext.currentTime+t+.025);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+t+.45);o.connect(g);g.connect(master);o.start(audioContext.currentTime+t);o.stop(audioContext.currentTime+t+.46)});
+  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const chunks=[],mime=format;
+  const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:$('quality').value*1e6});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(resolve=>recorder.onstop=resolve);recorder.start(200);
+  let lastTickIndex=-1;const startTime=performance.now();
+  await new Promise(resolve=>{
+   function render(now){
+    const elapsed=(now-startTime)/1000;
+    if(elapsed<=seconds){
+     const p=Math.min(1,elapsed/seconds),ease=1-Math.pow(1-p,4),a=startAngle+(target-startAngle)*ease;
+     const sector=currentIndex(a);if(sector!==lastTickIndex){const tickTime=Math.max(0,elapsed);tickAt(0,Math.max(.025,.13*(1-p)));lastTickIndex=sector}
+     draw(a);oc.drawImage(canvas,0,0,720,1280);
+    }else{draw(target,{reveal:true,selected:idx});oc.drawImage(canvas,0,0,720,1280)}
+    $('bar').style.width=Math.min(100,elapsed/total*100)+'%';status(`Recording reel… ${Math.min(100,Math.round(elapsed/total*100))}%`);
+    if(elapsed<total)requestAnimationFrame(render);else resolve();
+   }requestAnimationFrame(render);
+  });
+  recorder.stop();await stopped;if(musicAudio)musicAudio.pause();stream.getTracks().forEach(t=>t.stop());await audioContext.close();audioContext=null;
+  if(!chunks.length)throw new Error('the recording is empty, nothing was saved');
+  const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm';
+  const url=URL.createObjectURL(new Blob(chunks,{type})),a=document.createElement('a');a.href=url;a.download='memes-spin-wheel.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  angle=target;updateWinner(idx);draw(angle,{reveal:true,selected:idx});$('bar').style.width='100%';status('Saved memes-spin-wheel.'+ext+' to your downloads.');
+ }catch(err){console.error(err);status('Export failed: '+(err?.message||'unknown error')+'. Try an up-to-date Chrome, Edge or Firefox.');if(stream)stream.getTracks().forEach(t=>t.stop());if(audioContext)try{await audioContext.close()}catch{}}
+ finally{spinning=false;buttons.forEach(b=>b.disabled=false)}
+}
+$('export').onclick=exportReel;
+draw(0);
+</script>
+<script>
+const PALS={slate:['#3d3846','#5e5c64'],candy:['#e01b24','#1c71d8','#2ec27e','#e5a50a','#813d9c'],pastel:['#99c1f1','#f8e45c','#8ff0a4','#ffbe6f','#dc8add'],mono:['#111111','#eeeeee']};
+function pal(i,n){const p=PALS[$('palette')?.value]||PALS.slate;return p[i===n-1&&i%p.length===0&&n>1?1:i%p.length]}
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const range=(id,l,a,b,v)=>`<div class="field"><label>${l}</label><input id="${id}" type="range" min="${a}" max="${b}" value="${v}"></div>`;
+const sel=(id,l,o)=>`<div class="field"><label>${l}</label><select id="${id}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`;
+const side=document.querySelector('.right .body');
+side.children[0].append(...[sel('palette','Slice colors',[['slate','Slate'],['candy','Candy'],['pastel','Pastel'],['mono','Black and white']]),range('dim','Image darkness',0,80,20),range('size','Wheel size',220,330,290),
+`<div class="field"><label>Pointer color</label><input id="pointer" type="color" value="#e01b24"></div>`,`<label class="toggle">Remove winner before next spin <input id="elim" type="checkbox"></label>`].map(el));
+side.append(el(`<div><p class="label">Sound and export</p>${range('tickv','Tick volume',0,100,50)}${range('musicv','Music volume',0,100,25)}${range('hold','Winner screen (seconds)',1,8,2)}${sel('fps','Frame rate',[['30','30 fps'],['60','60 fps']])}${sel('quality','Quality',[['6','Standard'],['12','High'],['3','Small file']])}</div>`),
+el(`<div><p class="label">Share</p>${sel('svc','Service',[['jsonbin','JSONBin (opens by link)'],['gofile','Gofile (file download)']])}${sel('ktype','JSONBin key type',[['X-Master-Key','X-Master-Key'],['X-Access-Key','X-Access-Key']])}<input class="in" id="key" type="password" placeholder="API key or token" autocomplete="off"><label class="toggle">Remember key on this device <input id="keep" type="checkbox"></label><button class="primary wide" id="share">Create share link</button><input class="in" id="link" readonly placeholder="Your link appears here"><button class="wide" id="copy">Copy link</button><input class="in" id="code" placeholder="Paste a JSONBin link or ID"><button class="wide" id="load">Load wheel</button><button class="wide" id="savep">Save project file</button><button class="wide" id="openp">Open project file</button><input id="pfile" type="file" accept=".json" hidden><div class="status" id="sstat" aria-live="polite"></div></div>`),
+el(`<div><p class="label">Results</p><ol id="hist"></ol><button class="wide" id="clearh">Clear results</button></div>`));
+document.querySelector('.controls').append(...['<button id="shuffle">Shuffle</button>','<button id="png">Save image</button>','<button id="full">Full screen</button>'].map(el));
+const IDS=['title','caption','bg','accent','pointer','labels','secs','turns','palette','dim','size','elim','tickv','musicv','hold','fps','quality'];
+const getS=()=>Object.fromEntries(IDS.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value]));
+const redraw=()=>{R=+$('size').value;$('secsText').textContent=$('secs').value+'s';if(!spinning)draw(angle,{reveal:winner>=0,selected:winner})};
+function setS(o={}){IDS.forEach(i=>{if(!(i in o))return;const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else{const old=e.value;e.value=o[i];if(!e.value)e.value=old}});redraw()}
+const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}},read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+try{setS(JSON.parse(read('spin-settings'))||{})}catch{}
+$('key').value=read('spin-key')||'';$('keep').checked=!!$('key').value;
+document.addEventListener('input',()=>{store('spin-settings',JSON.stringify(getS()));store('spin-key',$('keep').checked?$('key').value:undefined);redraw()});
+const removeWinner=()=>$('thumbs').children[winner]?.querySelector('button').click();
+$('spin').onclick=()=>{if(spinning)return;if($('elim').checked&&winner>=0&&memes.length>2)removeWinner();animateSpin({onDone:({index})=>$('hist').prepend(Object.assign(document.createElement('li'),{textContent:memes[index].name}))})};
+$('clearh').onclick=()=>$('hist').textContent='';
+$('shuffle').onclick=()=>{if(spinning)return;for(let i=memes.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[memes[i],memes[j]]=[memes[j],memes[i]]}winner=-1;$('winner').style.display='none';renderThumbs();redraw()};
+const download=(url,name)=>{const a=Object.assign(document.createElement('a'),{href:url,download:name});a.click()};
+$('png').onclick=()=>download(canvas.toDataURL('image/png'),'wheel.png');
+$('full').onclick=()=>document.querySelector('.reel').requestFullscreen?.();
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();$('spin').click()}});
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');if(!spinning)addFiles(e.dataTransfer.files)});
+addEventListener('paste',e=>{if(!spinning)addFiles(e.clipboardData.files)});
+function pack(px,q){return JSON.stringify({v:1,settings:getS(),memes:memes.map(m=>{const c=document.createElement('canvas'),k=Math.min(1,px/Math.max(m.im.width,m.im.height));c.width=Math.max(1,m.im.width*k);c.height=Math.max(1,m.im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m.im,0,0,c.width,c.height);return{name:m.name,src:c.toDataURL('image/jpeg',q)}})})}
+async function unpack(d){if(spinning)return;if(!d||!Array.isArray(d.memes))throw new Error('This is not a wheel project');const list=await Promise.all(d.memes.filter(m=>String(m.src).startsWith('data:image/')).map(async m=>{const im=new Image();im.src=m.src;await im.decode();return{im,url:m.src,name:String(m.name)}}));memes=list;winner=-1;angle=0;$('winner').style.display='none';setS(d.settings);renderThumbs();redraw()}
+const say=t=>$('sstat').textContent=t;
+async function json(res){if(!res.ok)throw new Error('Server replied '+res.status+'. Check your key and its permissions');return res.json()}
+$('share').onclick=async()=>{const key=$('key').value.trim();if(memes.length<2)return say('Add at least two images first');if(!key)return say('Enter your API key or token');say('Uploading…');$('share').disabled=true;
+try{if($('svc').value==='jsonbin'){let body;for(const[px,q]of[[480,.8],[360,.7],[280,.6],[200,.55],[140,.5],[96,.45]]){body=pack(px,q);if(new Blob([body]).size<95000)break}
+if(new Blob([body]).size>=100000)throw new Error('Too many images for the 100 KB free limit. Remove some or use Gofile');
+const d=await json(await fetch('https://api.jsonbin.io/v3/b',{method:'POST',headers:{'Content-Type':'application/json',[$('ktype').value]:key,'X-Bin-Private':'false'},body}));
+$('link').value=location.href.split('#')[0]+'#b='+d.metadata.id;say(location.protocol==='file:'?'Uploaded. This page is a local file, so others should paste the ID after #b= into their copy':'Link ready')}
+else{const f=new FormData();f.append('file',new Blob([pack(720,.85)],{type:'application/json'}),'wheel.json');const d=await json(await fetch('https://upload.gofile.io/uploadfile',{method:'POST',headers:{Authorization:'Bearer '+key},body:f}));if(d.status!=='ok')throw new Error(d.status);$('link').value=d.data.downloadPage;say('Ready. The receiver downloads wheel.json and uses Open project file')}}
+catch(e){say('Share failed: '+e.message)}finally{$('share').disabled=false}};
+$('copy').onclick=async()=>{if(!$('link').value)return;try{await navigator.clipboard.writeText($('link').value);say('Copied')}catch{$('link').select();say('Press Ctrl+C to copy')}};
+async function loadBin(v){const id=(v.match(/[a-f0-9]{24}/i)||[])[0];if(!id)return say('Paste a valid JSONBin link or ID');say('Loading…');try{const d=await json(await fetch('https://api.jsonbin.io/v3/b/'+id+'/latest'));await unpack(d.record);say('Wheel loaded')}catch(e){say('Load failed: '+e.message)}}
+$('load').onclick=()=>loadBin($('code').value);
+$('savep').onclick=()=>{const u=URL.createObjectURL(new Blob([pack(1024,.9)],{type:'application/json'}));download(u,'wheel.json');setTimeout(()=>URL.revokeObjectURL(u),5000)};
+$('openp').onclick=()=>$('pfile').click();
+$('pfile').onchange=async e=>{try{await unpack(JSON.parse(await e.target.files[0].text()));say('Project opened')}catch(x){say('Could not open: '+x.message)}e.target.value=''};
+redraw();if(location.hash.startsWith('#b='))loadBin(location.hash);
+</script>
+</body>
+</html>
